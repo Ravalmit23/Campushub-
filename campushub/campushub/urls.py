@@ -17,8 +17,20 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from students.views import *
-
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib.staticfiles.urls import staticfiles_urlpatterns
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',home_page,name='home_page'),
+    path('index/',home_page,name='home_page'),
+    path('register/',register,name='register'),
+    path('login/',login_view,name='login_view'),
+    path('logout/',logout_view,name='logout_view'),
+    path('dashboard/',dashboard,name="dashboard"),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL,
+                        document_root=settings.MEDIA_ROOT)
+
+urlpatterns += staticfiles_urlpatterns()

@@ -1,0 +1,121 @@
+{% load static%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusHub | Dashboard</title>
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Campus<span>Hub</span></h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">My Profile</a>
+                <a href="#">Courses</a>
+                <a href="#">Assignments</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#">Settings</a>
+                <a href="{% url 'logout_view' %}">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome {{ user }}</p>
+                </div>
+                        <div class="user-info">
+                           
+                            <div class="avatar">
+                            <img src="{{ pic.profile_pic.url }}" alt="profile">    
+                            </div>
+                            <span>{{user}}</span>
+                        </div>
+            </header>
+
+            <section class="stats">
+
+                <div class="card">
+                    <h3>Total Courses</h3>
+                        <h2>{{courses}}</h2>
+                    <p>Enrolled courses</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Assignments</h3>
+                    <h2>{{assignments}}</h2>
+                    <p>All assignments</p>
+                </div>
+
+                <div class="card">
+                            <h3>pending</h3>
+                            <h2>{{pending}}</h2>
+                    <p>Need completion</p>
+                </div>
+
+                <div class="card">
+                            <h3>completed</h3>
+                            <h2>{{complete}}</h2>
+                        
+                    <p>Finished assignments</p>
+                </div>
+
+            </section>
+
+            <!-- Assignment Section -->
+            <section class="assignment-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Recent Assignments</h2>
+                        <p>Track your academic tasks</p>
+                    </div>
+
+                    <button class="add-btn">+ Add Assignment</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Assignment</th>
+                                <th>Course</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for info in detail %}
+                                <tr>
+                                    <td>{{info.title}}</td>
+                                    <td>{{info.course}}</td>
+                                    <td>{{info.due_date}}</td>
+                                    <td><span class="status pending">{{info.status}}</span></td>
+                                </tr>
+                            {% endfor %}
+                        
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

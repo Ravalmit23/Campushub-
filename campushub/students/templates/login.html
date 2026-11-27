@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CampusHub</title>
+    <link rel="stylesheet" href="{% static 'auth.css' %}">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-card login-card">
+
+        <div class="brand">
+            <h1>Campus<span>Hub</span></h1>
+            <p>Welcome back to your campus</p>
+        </div>
+
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Login to access your student dashboard.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" >
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username"
+                       placeholder="Enter your username" required>
+            </div> 
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Login
+            </button>
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="/register/ ">Create Account</a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>
